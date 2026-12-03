@@ -11,7 +11,7 @@ since they are not my intellectual property.
 Solutions are grouped by their main algorithm or data structure. Categories are inferred
 from the implementations; problem statements are not included in the catalog.
 
-Cataloged courses: **PP**, **MP**, **ASD**.
+Cataloged courses: **PP**, **MP**, **ASD**, **ASD2**.
 Each course is introduced in its own PR.
 
 Files follow `<course>_<problem-code>.cpp`, with course prefixes `PP`, `MP`, `ASD`,
@@ -21,6 +21,7 @@ and `ASD2`. Codes retain their original spelling, including `0`, `1`, `B1`, `B2`
 ```text
 arithmetic/
   big_integers/
+  fft/
   number_representation/
 arrays/
   prefix_sums/
@@ -55,16 +56,23 @@ dynamic_programming/
 game_theory/
   minimax/
 geometry/
+  convex_hulls/
+  line_arrangements/
   manhattan_distance/
+  sweep_line/
 graph_problems/
   bfs/
   biconnectivity/
+  bipartite_matching/
   dijkstra/
   euler_trails/
   flood_fill/
   floyd_warshall/
   johnson/
+  lowest_common_ancestor/
+  max_flow/
   mean_cycles/
+  min_cut/
   minimum_spanning_trees/
   strongly_connected_components/
   topological_sort/
@@ -80,7 +88,9 @@ greedy/
   scheduling/
 linear_algebra/
   matrices/
+  xor_basis/
 number_theory/
+  discrete_logarithms/
   divisors/
   gcd/
   primality/
@@ -99,9 +109,13 @@ sorting/
   shell_sort/
   strings/
 strings/
+  aho_corasick/
   expression_parsing/
+  kmp/
   rolling_hash/
+  suffix_arrays/
   text_processing/
+  z_function/
 ```
 
 Alternative implementations live in a category's `variants/<variant>/` subfolder,
@@ -338,11 +352,57 @@ the original filenames and do not certify correctness. Auxiliary files remain lo
 Local implementation includes for S03 are inlined to keep each catalog entry
 in one file. Their original drivers and combined versions produce matching smoke-test output.
 
-With GNU C++17, 38 of 39 programs compile and link.
-The original and categorized versions have the same build results.
+With GNU C++17, all 39 programs compile and link. G06 already includes the explicit
+`<cassert>` header required by this compiler; its algorithm is unchanged.
 
-Existing build failures in this environment:
+These checks validate source preservation and compilation, not full algorithm correctness.
 
-- [graph_problems/johnson/ASD_G06.cpp](graph_problems/johnson/ASD_G06.cpp): `assert` requires an explicit `<cassert>` include with this compiler.
+## ASD2
+
+I took this course in my fourth semester.
+
+20 problems, with 25 implementations including alternatives and drafts.
+
+| Code | Solution | Main technique |
+| --- | --- | --- |
+| A | [graph_problems/max_flow/ASD2_A.cpp](graph_problems/max_flow/ASD2_A.cpp) | BFS augmenting paths for supply and demand |
+| B | [graph_problems/min_cut/ASD2_B.cpp](graph_problems/min_cut/ASD2_B.cpp) | Grid partitioning with maximum flow and a residual cut |
+| C | [graph_problems/max_flow/ASD2_C.cpp](graph_problems/max_flow/ASD2_C.cpp) | Push-relabel maximum flow and relabelling variants |
+| D | [graph_problems/bipartite_matching/ASD2_D.cpp](graph_problems/bipartite_matching/ASD2_D.cpp) | Augmenting-path test for a perfect matching |
+| E | [graph_problems/bipartite_matching/ASD2_E.cpp](graph_problems/bipartite_matching/ASD2_E.cpp) | Grid matching, vertex cover and independent set |
+| F | [strings/kmp/ASD2_F.cpp](strings/kmp/ASD2_F.cpp) | Prefix-function detection of periodic prefixes |
+| G | [strings/z_function/ASD2_G.cpp](strings/z_function/ASD2_G.cpp) | Forward and reverse Z-functions with coverage counting |
+| H | [strings/aho_corasick/ASD2_H.cpp](strings/aho_corasick/ASD2_H.cpp) | Forbidden binary patterns and automaton cycle detection |
+| I | [strings/suffix_arrays/ASD2_I.cpp](strings/suffix_arrays/ASD2_I.cpp) | Doubling ranks and LCPs for repeated integer substrings |
+| J | [strings/suffix_arrays/ASD2_J.cpp](strings/suffix_arrays/ASD2_J.cpp) | Suffix ranks and adjacent LCPs for repeated character substrings |
+| K | [geometry/line_arrangements/ASD2_K.cpp](geometry/line_arrangements/ASD2_K.cpp) | Line-arrangement face counts and point sign signatures |
+| L | [geometry/convex_hulls/ASD2_L.cpp](geometry/convex_hulls/ASD2_L.cpp) | Graham scan and doubled convex-hull area |
+| M | [geometry/sweep_line/ASD2_M.cpp](geometry/sweep_line/ASD2_M.cpp) | Axis-aligned intersections with binary search on trimming |
+| N | [geometry/sweep_line/ASD2_N.cpp](geometry/sweep_line/ASD2_N.cpp) | Circle nesting using sweep-line events |
+| O | [arithmetic/fft/ASD2_O.cpp](arithmetic/fft/ASD2_O.cpp) | Large-integer multiplication using complex FFT |
+| P | [number_theory/discrete_logarithms/ASD2_P.cpp](number_theory/discrete_logarithms/ASD2_P.cpp) | Baby-step giant-step discrete logarithms |
+| R | [linear_algebra/matrices/ASD2_R.cpp](linear_algebra/matrices/ASD2_R.cpp) | Linear recurrences with modular matrix exponentiation |
+| S | [number_theory/primality/ASD2_S.cpp](number_theory/primality/ASD2_S.cpp) | Miller-Rabin-style strong probable-prime testing |
+| T | [linear_algebra/xor_basis/ASD2_T.cpp](linear_algebra/xor_basis/ASD2_T.cpp) | Greedy minimum-cost basis with binary Gaussian elimination |
+| W | [graph_problems/lowest_common_ancestor/ASD2_W.cpp](graph_problems/lowest_common_ancestor/ASD2_W.cpp) | Dynamic tree-path queries using Euler tours and segment trees |
+
+### Alternative implementations
+
+| Code | Variant | Solution | Original filename |
+| --- | --- | --- | --- |
+| C | global | [ASD2_C.cpp](graph_problems/max_flow/variants/global/ASD2_C.cpp) | `Cglobal.cpp` |
+| C | queue | [ASD2_C.cpp](graph_problems/max_flow/variants/queue/ASD2_C.cpp) | `Cqueue.cpp` |
+| N | first | [ASD2_N.cpp](geometry/sweep_line/variants/first/ASD2_N.cpp) | `N_first.cpp` |
+| O | old | [ASD2_O.cpp](arithmetic/fft/variants/old/ASD2_O.cpp) | `Oold.cpp` |
+| T | old | [ASD2_T.cpp](linear_algebra/xor_basis/variants/old/ASD2_T.cpp) | `Told.cpp` |
+
+### Preservation and validation
+
+Source bodies are preserved, including unfinished drafts. Variant names reflect
+the original filenames and do not certify correctness. Auxiliary files remain local.
+
+With GNU C++17, all 25 programs compile and link. The four implementations that
+use `assert` now include `<cassert>` explicitly; their algorithms and formatting
+are unchanged.
 
 These checks validate source preservation and compilation, not full algorithm correctness.
