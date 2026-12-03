@@ -11,8 +11,8 @@ since they are not my intellectual property.
 Solutions are grouped by their main algorithm or data structure. Categories are inferred
 from the implementations; problem statements are not included in the catalog.
 
-Only **Podstawy Programowania (PP)** has been categorized so far. The other course files
-remain local in their original directories for separate changes and PRs.
+Cataloged courses: **PP**, **MP**.
+Each course is introduced in its own PR.
 
 Files follow `<course>_<problem-code>.cpp`, with course prefixes `PP`, `MP`, `ASD`,
 and `ASD2`. Codes retain their original spelling, including `0`, `1`, `B1`, `B2`,
@@ -25,32 +25,58 @@ arithmetic/
 arrays/
   prefix_sums/
   sliding_window/
-backtracking/grid_paths/
-bit_manipulation/bitsets/
-compression/prefix_codes/
+backtracking/
+  grid_paths/
+bit_manipulation/
+  bitsets/
+compression/
+  prefix_codes/
 data_structures/
+  binary_search_trees/
   dynamic_arrays/
+  hash_tables/
+  heaps/
   linked_lists/
   stacks_and_queues/
-game_theory/minimax/
-geometry/manhattan_distance/
-graph_problems/bfs/
-greedy/adjacent_swaps/
-linear_algebra/matrices/
+game_theory/
+  minimax/
+geometry/
+  manhattan_distance/
+graph_problems/
+  bfs/
+  euler_trails/
+  flood_fill/
+  strongly_connected_components/
+  topological_sort/
+  tree_centroids/
+  tree_greedy/
+  tree_traversals/
+greedy/
+  adjacent_swaps/
+  scheduling/
+linear_algebra/
+  matrices/
 number_theory/
   divisors/
   gcd/
   primality/
   sieves/
-searching/binary_search/
-simulation/virtual_machine/
+searching/
+  binary_search/
+  selection/
+  ternary_search/
+simulation/
+  virtual_machine/
 sorting/
   custom_comparators/
   elementary/
+  merge_sort/
+  radix_sort/
   shell_sort/
   strings/
 strings/
   expression_parsing/
+  rolling_hash/
   text_processing/
 ```
 
@@ -134,3 +160,96 @@ The original `Podstawy Programowania/` directory retains local auxiliary materia
 input/output files, binaries, notes, uncoded exercises, scratch programs, the Z2
 comparison experiment, and the Z6 output checker. These are not catalog solutions.
 Problem I has no C/C++ solution in the supplied files and is therefore not listed.
+
+## Metody programowania (MP)
+
+I took this course in my second semester.
+
+23 problems, with 61 implementations including alternatives and drafts.
+
+| Code | Solution | Main technique |
+| --- | --- | --- |
+| A | [searching/binary_search/MP_A.cpp](searching/binary_search/MP_A.cpp) | Binary search on rectangle area with two-pointer counting |
+| B | [graph_problems/flood_fill/MP_B.cpp](graph_problems/flood_fill/MP_B.cpp) | Binary search on a grid threshold with DFS flood fill |
+| C | [data_structures/stacks_and_queues/MP_C.cpp](data_structures/stacks_and_queues/MP_C.cpp) | Generic minimum stack and monotonic minimum queue |
+| D | [data_structures/linked_lists/MP_D.cpp](data_structures/linked_lists/MP_D.cpp) | Reversible linked lists for train operations |
+| E | [graph_problems/tree_centroids/MP_E.cpp](graph_problems/tree_centroids/MP_E.cpp) | Weighted tree centroids, distances and subtree aggregates |
+| F | [graph_problems/tree_traversals/MP_F.cpp](graph_problems/tree_traversals/MP_F.cpp) | Binary-tree reconstruction from traversal orders |
+| G | [graph_problems/tree_traversals/MP_G.cpp](graph_problems/tree_traversals/MP_G.cpp) | Constant-space traversal using pointer reversal |
+| H | [graph_problems/tree_centroids/MP_H.cpp](graph_problems/tree_centroids/MP_H.cpp) | Centroids in a left-child/right-sibling tree |
+| I | [data_structures/binary_search_trees/MP_I.cpp](data_structures/binary_search_trees/MP_I.cpp) | Ordered map with subtree sizes and order statistics |
+| J | [data_structures/hash_tables/MP_J.cpp](data_structures/hash_tables/MP_J.cpp) | Cuckoo hashing and rehashing |
+| K | [strings/rolling_hash/MP_K.cpp](strings/rolling_hash/MP_K.cpp) | Substring hashes and binary search for differing positions |
+| L | [graph_problems/bfs/MP_L.cpp](graph_problems/bfs/MP_L.cpp) | Shortest paths with edge weights one and two |
+| M | [graph_problems/bfs/MP_M.cpp](graph_problems/bfs/MP_M.cpp) | Multi-source danger distances and constrained shortest paths |
+| N | [graph_problems/topological_sort/MP_N.cpp](graph_problems/topological_sort/MP_N.cpp) | Dependency scheduling with two task types |
+| O | [graph_problems/euler_trails/MP_O.cpp](graph_problems/euler_trails/MP_O.cpp) | Edge-disjoint trail decomposition |
+| P | [graph_problems/strongly_connected_components/MP_P.cpp](graph_problems/strongly_connected_components/MP_P.cpp) | SCCs in a graph with two traversal states |
+| Q | [sorting/merge_sort/MP_Q.cpp](sorting/merge_sort/MP_Q.cpp) | Merge-sort pair counting with a height threshold |
+| R | [greedy/scheduling/MP_R.cpp](greedy/scheduling/MP_R.cpp) | Deadline scheduling with custom quicksort |
+| S | [searching/selection/MP_S.cpp](searching/selection/MP_S.cpp) | Median-of-medians order statistics |
+| T | [sorting/radix_sort/MP_T.cpp](sorting/radix_sort/MP_T.cpp) | Radix sorting of tree distances and scheduling |
+| U | [data_structures/heaps/MP_U.cpp](data_structures/heaps/MP_U.cpp) | Unfinished heap implementation |
+| Z1 | [searching/ternary_search/MP_Z1.cpp](searching/ternary_search/MP_Z1.cpp) | Minimum bounding square for moving points |
+| Z2 | [graph_problems/tree_greedy/MP_Z2.cpp](graph_problems/tree_greedy/MP_Z2.cpp) | Tree pruning and greedy placement of security vertices |
+
+### Alternative implementations
+
+| Code | Variant | Solution | Original filename |
+| --- | --- | --- | --- |
+| B | lambda | [MP_B.cpp](graph_problems/flood_fill/variants/lambda/MP_B.cpp) | `ZadB_lambda.cpp` |
+| B | dfs_entry | [MP_B.cpp](graph_problems/flood_fill/variants/dfs_entry/MP_B.cpp) | `ZadB_z_wejdzDFS.cpp` |
+| F | changed | [MP_F.cpp](graph_problems/tree_traversals/variants/changed/MP_F.cpp) | `ZadFChanged.cpp` |
+| F | except | [MP_F.cpp](graph_problems/tree_traversals/variants/except/MP_F.cpp) | `ZadFexcept.cpp` |
+| F | rewritten | [MP_F.cpp](graph_problems/tree_traversals/variants/rewritten/MP_F.cpp) | `ZadFrewritten.cpp` |
+| F | commented_fragment | [MP_F.cpp](graph_problems/tree_traversals/variants/commented_fragment/MP_F.cpp) | `beenWritingThisForSomeTIme.cpp` |
+| I | original_driver | [MP_I.cpp](data_structures/binary_search_trees/variants/original_driver/MP_I.cpp) | `main.cpp` |
+| J | dbl | [MP_J.cpp](data_structures/hash_tables/variants/dbl/MP_J.cpp) | `ZadJdbl.cpp` |
+| J | dblfunc | [MP_J.cpp](data_structures/hash_tables/variants/dblfunc/MP_J.cpp) | `ZadJdblFunc.cpp` |
+| J | str | [MP_J.cpp](data_structures/hash_tables/variants/str/MP_J.cpp) | `ZadJstr.cpp` |
+| J | wreh | [MP_J.cpp](data_structures/hash_tables/variants/wreh/MP_J.cpp) | `ZadJwreh.cpp` |
+| K | int | [MP_K.cpp](strings/rolling_hash/variants/int/MP_K.cpp) | `ZadKint.cpp` |
+| M | nieobj | [MP_M.cpp](graph_problems/bfs/variants/nieobj/MP_M.cpp) | `ZadMnieobj.cpp` |
+| M | from_start | [MP_M.cpp](graph_problems/bfs/variants/from_start/MP_M.cpp) | `ZadModStart.cpp` |
+| M | stupid | [MP_M.cpp](graph_problems/bfs/variants/stupid/MP_M.cpp) | `ZadMstupid.cpp` |
+| N | version_1_copy | [MP_N.cpp](graph_problems/topological_sort/variants/version_1_copy/MP_N.cpp) | `ZadN1 copy.cpp` |
+| N | version_1 | [MP_N.cpp](graph_problems/topological_sort/variants/version_1/MP_N.cpp) | `ZadN1.cpp` |
+| N | 2lessmem | [MP_N.cpp](graph_problems/topological_sort/variants/2lessmem/MP_N.cpp) | `ZadN2lessMem.cpp` |
+| N | 2stack | [MP_N.cpp](graph_problems/topological_sort/variants/2stack/MP_N.cpp) | `ZadN2stack.cpp` |
+| O | correct | [MP_O.cpp](graph_problems/euler_trails/variants/correct/MP_O.cpp) | `ZadOcorrect.cpp` |
+| O | edgevector | [MP_O.cpp](graph_problems/euler_trails/variants/edgevector/MP_O.cpp) | `ZadOedgeVector.cpp` |
+| O | good | [MP_O.cpp](graph_problems/euler_trails/variants/good/MP_O.cpp) | `ZadOgood.cpp` |
+| O | int | [MP_O.cpp](graph_problems/euler_trails/variants/int/MP_O.cpp) | `ZadOint.cpp` |
+| P | 2n | [MP_P.cpp](graph_problems/strongly_connected_components/variants/2n/MP_P.cpp) | `ZadP2n.cpp` |
+| P | refactor | [MP_P.cpp](graph_problems/strongly_connected_components/variants/refactor/MP_P.cpp) | `ZadPrefactor.cpp` |
+| Q | longlong | [MP_Q.cpp](sorting/merge_sort/variants/longlong/MP_Q.cpp) | `ZadQLongLong.cpp` |
+| S | 2opt | [MP_S.cpp](searching/selection/variants/2opt/MP_S.cpp) | `ZadS2opt.cpp` |
+| S | 2vectors | [MP_S.cpp](searching/selection/variants/2vectors/MP_S.cpp) | `ZadS2vectors.cpp` |
+| S | rte | [MP_S.cpp](searching/selection/variants/rte/MP_S.cpp) | `ZadSRTE.cpp` |
+| S | old | [MP_S.cpp](searching/selection/variants/old/MP_S.cpp) | `ZadSold.cpp` |
+| Z1 | ll | [MP_Z1.cpp](searching/ternary_search/variants/ll/MP_Z1.cpp) | `ZadZ1LL.cpp` |
+| Z1 | llternary | [MP_Z1.cpp](searching/ternary_search/variants/llternary/MP_Z1.cpp) | `ZadZ1LLternary.cpp` |
+| Z1 | fixed | [MP_Z1.cpp](searching/ternary_search/variants/fixed/MP_Z1.cpp) | `ZadZ1fixed.cpp` |
+| Z1 | simple | [MP_Z1.cpp](searching/ternary_search/variants/simple/MP_Z1.cpp) | `ZadZ1simple.cpp` |
+| Z2 | dfs | [MP_Z2.cpp](graph_problems/tree_greedy/variants/dfs/MP_Z2.cpp) | `ZadZ2DFS.cpp` |
+| Z2 | class | [MP_Z2.cpp](graph_problems/tree_greedy/variants/class/MP_Z2.cpp) | `ZadZ2class.cpp` |
+| Z2 | good | [MP_Z2.cpp](graph_problems/tree_greedy/variants/good/MP_Z2.cpp) | `ZadZ2good.cpp` |
+| Z2 | tree | [MP_Z2.cpp](graph_problems/tree_greedy/variants/tree/MP_Z2.cpp) | `ZadZ2tree.cpp` |
+
+### Preservation and validation
+
+Source bodies are preserved, including unfinished drafts. Variant names reflect
+the original filenames and do not certify correctness. Auxiliary files remain local.
+Local implementation includes for C, I are inlined to keep each catalog entry
+in one file. Their original drivers and combined versions produce matching smoke-test output.
+
+With GNU C++17, 58 of 60 programs compile and link. The 1
+comment-only fragment is preserved and checked as an object file (`-c`).
+The original and categorized versions have the same build results.
+
+Existing build failures in this environment:
+
+- [graph_problems/euler_trails/variants/correct/MP_O.cpp](graph_problems/euler_trails/variants/correct/MP_O.cpp): takes the address of temporary objects.
+- [data_structures/heaps/MP_U.cpp](data_structures/heaps/MP_U.cpp): unfinished heap skeleton.
+
+These checks validate source preservation and compilation, not full algorithm correctness.
