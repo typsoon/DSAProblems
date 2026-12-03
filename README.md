@@ -11,11 +11,11 @@ since they are not my intellectual property.
 Solutions are grouped by their main algorithm or data structure. Categories are inferred
 from the implementations; problem statements are not included in the catalog.
 
-Cataloged courses: **PP**, **MP**, **ASD**, **ASD2**.
+Cataloged courses: **PP**, **MP**, **ASD**, **ASD2**, **AN**.
 Each course is introduced in its own PR.
 
 Files follow `<course>_<problem-code>.cpp`, with course prefixes `PP`, `MP`, `ASD`,
-and `ASD2`. Codes retain their original spelling, including `0`, `1`, `B1`, `B2`,
+`ASD2`, and `AN`. Codes retain their original spelling, including `0`, `1`, `B1`, `B2`,
 `zAlfa1`, `zAlfa2`, and `zBeta`.
 
 ```text
@@ -95,6 +95,13 @@ number_theory/
   gcd/
   primality/
   sieves/
+numerical_methods/
+  big_integer_division/
+  eigenvalues/
+  linear_systems/
+  optimization/
+  orthogonalization/
+  summation/
 searching/
   binary_search/
   selection/
@@ -404,5 +411,46 @@ the original filenames and do not certify correctness. Auxiliary files remain lo
 With GNU C++17, all 25 programs compile and link. The four implementations that
 use `assert` now include `<cassert>` explicitly; their algorithms and formatting
 are unchanged.
+
+These checks validate source preservation and compilation, not full algorithm correctness.
+
+## AN
+
+I took this course in my fifth semester.
+
+7 problems, with 9 implementations including alternatives and drafts.
+
+| Code | Solution | Main technique |
+| --- | --- | --- |
+| A | [numerical_methods/summation/AN_A.cpp](numerical_methods/summation/AN_A.cpp) | Compensated floating-point summation |
+| B | [numerical_methods/linear_systems/AN_B.cpp](numerical_methods/linear_systems/AN_B.cpp) | LU decomposition with partial pivoting and triangular solves |
+| C | [numerical_methods/orthogonalization/AN_C.cpp](numerical_methods/orthogonalization/AN_C.cpp) | Gram-Schmidt orthonormalization |
+| D | [numerical_methods/eigenvalues/AN_D.cpp](numerical_methods/eigenvalues/AN_D.cpp) | Eigenvalues of a 2-by-2 substitution matrix |
+| E | [numerical_methods/eigenvalues/AN_E.cpp](numerical_methods/eigenvalues/AN_E.cpp) | QR iteration for matrix eigenvalues |
+| F | [numerical_methods/big_integer_division/AN_F.cpp](numerical_methods/big_integer_division/AN_F.cpp) | Newton reciprocal iteration with NTT multiplication |
+| G | [numerical_methods/optimization/AN_G.cpp](numerical_methods/optimization/AN_G.cpp) | Gradient descent for a two-variable objective |
+
+### Alternative implementations
+
+| Code | Variant | Solution | Original filename |
+| --- | --- | --- | --- |
+| E | help | [AN_E.cpp](numerical_methods/eigenvalues/variants/help/AN_E.cpp) | `Ehelp.cpp` |
+| F | help | [AN_F.cpp](numerical_methods/big_integer_division/variants/help/AN_F.cpp) | `Fhelp.cpp` |
+
+### Preservation and validation
+
+Source bodies are preserved, including unfinished drafts. Variant names reflect
+the original filenames and do not certify correctness. Auxiliary files remain local.
+Local implementation includes for F are inlined to keep each catalog entry
+in one file. Their original drivers and combined versions produce matching smoke-test output.
+The existing KACTL-derived multiplication helper used by F retains its source attribution
+in both implementations.
+
+With GNU C++17, 8 of 9 programs compile and link.
+The original and categorized versions have the same build results.
+
+Existing build failures in this environment:
+
+- [numerical_methods/linear_systems/AN_B.cpp](numerical_methods/linear_systems/AN_B.cpp): `assert` requires an explicit `<cassert>` include with this compiler.
 
 These checks validate source preservation and compilation, not full algorithm correctness.
