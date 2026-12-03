@@ -49,6 +49,7 @@ graph_problems/
   topological_sort/
   tree_centroids/
   tree_greedy/
+  intervals/
   tree_traversals/
 greedy/
   adjacent_swaps/
@@ -163,7 +164,7 @@ Problem I has no C/C++ solution in the supplied files and is therefore not liste
 
 I took this course in my second semester.
 
-22 problems, with 56 implementations including alternatives and drafts.
+23 problems, with 57 implementations including alternatives and drafts.
 
 | Code | Solution | Main technique |
 | --- | --- | --- |
@@ -187,6 +188,7 @@ I took this course in my second semester.
 | R | [greedy/scheduling/MP_R.cpp](greedy/scheduling/MP_R.cpp) | Deadline scheduling with custom quicksort |
 | S | [searching/selection/MP_S.cpp](searching/selection/MP_S.cpp) | Median-of-medians order statistics |
 | T | [sorting/radix_sort/MP_T.cpp](sorting/radix_sort/MP_T.cpp) | Radix sorting of tree distances and scheduling |
+| U | [greedy/intervals/MP_U.cpp](greedy/intervals/MP_U.cpp) | Independent interval assignments with earliest-deadline heaps |
 | Z1 | [searching/ternary_search/MP_Z1.cpp](searching/ternary_search/MP_Z1.cpp) | Minimum bounding square for moving points |
 | Z2 | [graph_problems/tree_greedy/MP_Z2.cpp](graph_problems/tree_greedy/MP_Z2.cpp) | Tree pruning and greedy placement of security vertices |
 
@@ -232,13 +234,14 @@ I took this course in my second semester.
 ### Preservation and validation
 
 Retained source bodies are preserved. O keeps the original `ZadOedgeVector.cpp`
-implementation; its other four versions and the unfinished U heap skeleton were
-removed from the catalog after review. Other variant names reflect original filenames
-and do not certify correctness. Auxiliary files remain local.
+implementation; its other four versions were removed after review. U uses the complete
+`MP_U.cpp` supplied at the repository root, replacing the unfinished heap skeleton.
+Other variant names reflect original filenames and do not certify correctness.
+Auxiliary files remain local.
 Local implementation includes for C, I are inlined to keep each catalog entry
 in one file. Their original drivers and combined versions produce matching smoke-test output.
 
-With GNU C++17, all 55 retained programs compile and link. The comment-only F
+With GNU C++17, all 56 retained programs compile and link. The comment-only F
 fragment is preserved and checked as an object file (`-c`).
 
 O passes edge-coverage and minimum-trail-count checks on all 27,475 connected simple
@@ -246,5 +249,9 @@ graphs with 2–6 vertices, 2,000 connected multigraphs (including loops), and t
 existing fixture. It stores edge indices without manual allocation.
 Known limitation: it can omit disconnected components whose vertices all have even
 degree; the unavailable problem statement may constrain inputs to connected graphs.
+
+U passes 10,226 exhaustive interval cases and 3,000 randomized rectangle-assignment
+cases against a bipartite-matching oracle, with AddressSanitizer and UndefinedBehaviorSanitizer
+enabled. These checks assume `n >= 1` and nonempty rectangle bounds within `1..n`.
 
 These checks validate source preservation and compilation, not full algorithm correctness.
