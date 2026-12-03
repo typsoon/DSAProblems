@@ -35,7 +35,6 @@ data_structures/
   binary_search_trees/
   dynamic_arrays/
   hash_tables/
-  heaps/
   linked_lists/
   stacks_and_queues/
 game_theory/
@@ -114,7 +113,6 @@ I took this course in my first semester.
 | R | [strings/text_processing/PP_R.cpp](strings/text_processing/PP_R.cpp) | Tokenization, nested comments and approximate word matching |
 | S | [compression/prefix_codes/PP_S.cpp](compression/prefix_codes/PP_S.cpp) | Encoding and decoding with a fixed variable-length prefix code |
 | T | [data_structures/stacks_and_queues/PP_T.cpp](data_structures/stacks_and_queues/PP_T.cpp) | Array-backed stack and circular queue |
-| U | [strings/expression_parsing/PP_U.cpp](strings/expression_parsing/PP_U.cpp) | Infix-to-postfix conversion and stack evaluation |
 | V | [graph_problems/bfs/PP_V.cpp](graph_problems/bfs/PP_V.cpp) | Grid shortest paths with a secondary path cost |
 | W | [data_structures/linked_lists/PP_W.cpp](data_structures/linked_lists/PP_W.cpp) | Singly linked list operations |
 | X | [data_structures/linked_lists/PP_X.cpp](data_structures/linked_lists/PP_X.cpp) | Doubly linked lists with custom ordering for rankings |
@@ -165,7 +163,7 @@ Problem I has no C/C++ solution in the supplied files and is therefore not liste
 
 I took this course in my second semester.
 
-23 problems, with 61 implementations including alternatives and drafts.
+22 problems, with 56 implementations including alternatives and drafts.
 
 | Code | Solution | Main technique |
 | --- | --- | --- |
@@ -189,7 +187,6 @@ I took this course in my second semester.
 | R | [greedy/scheduling/MP_R.cpp](greedy/scheduling/MP_R.cpp) | Deadline scheduling with custom quicksort |
 | S | [searching/selection/MP_S.cpp](searching/selection/MP_S.cpp) | Median-of-medians order statistics |
 | T | [sorting/radix_sort/MP_T.cpp](sorting/radix_sort/MP_T.cpp) | Radix sorting of tree distances and scheduling |
-| U | [data_structures/heaps/MP_U.cpp](data_structures/heaps/MP_U.cpp) | Unfinished heap implementation |
 | Z1 | [searching/ternary_search/MP_Z1.cpp](searching/ternary_search/MP_Z1.cpp) | Minimum bounding square for moving points |
 | Z2 | [graph_problems/tree_greedy/MP_Z2.cpp](graph_problems/tree_greedy/MP_Z2.cpp) | Tree pruning and greedy placement of security vertices |
 
@@ -216,10 +213,6 @@ I took this course in my second semester.
 | N | version_1 | [MP_N.cpp](graph_problems/topological_sort/variants/version_1/MP_N.cpp) | `ZadN1.cpp` |
 | N | 2lessmem | [MP_N.cpp](graph_problems/topological_sort/variants/2lessmem/MP_N.cpp) | `ZadN2lessMem.cpp` |
 | N | 2stack | [MP_N.cpp](graph_problems/topological_sort/variants/2stack/MP_N.cpp) | `ZadN2stack.cpp` |
-| O | correct | [MP_O.cpp](graph_problems/euler_trails/variants/correct/MP_O.cpp) | `ZadOcorrect.cpp` |
-| O | edgevector | [MP_O.cpp](graph_problems/euler_trails/variants/edgevector/MP_O.cpp) | `ZadOedgeVector.cpp` |
-| O | good | [MP_O.cpp](graph_problems/euler_trails/variants/good/MP_O.cpp) | `ZadOgood.cpp` |
-| O | int | [MP_O.cpp](graph_problems/euler_trails/variants/int/MP_O.cpp) | `ZadOint.cpp` |
 | P | 2n | [MP_P.cpp](graph_problems/strongly_connected_components/variants/2n/MP_P.cpp) | `ZadP2n.cpp` |
 | P | refactor | [MP_P.cpp](graph_problems/strongly_connected_components/variants/refactor/MP_P.cpp) | `ZadPrefactor.cpp` |
 | Q | longlong | [MP_Q.cpp](sorting/merge_sort/variants/longlong/MP_Q.cpp) | `ZadQLongLong.cpp` |
@@ -238,18 +231,20 @@ I took this course in my second semester.
 
 ### Preservation and validation
 
-Source bodies are preserved, including unfinished drafts. Variant names reflect
-the original filenames and do not certify correctness. Auxiliary files remain local.
+Retained source bodies are preserved. O keeps the original `ZadOedgeVector.cpp`
+implementation; its other four versions and the unfinished U heap skeleton were
+removed from the catalog after review. Other variant names reflect original filenames
+and do not certify correctness. Auxiliary files remain local.
 Local implementation includes for C, I are inlined to keep each catalog entry
 in one file. Their original drivers and combined versions produce matching smoke-test output.
 
-With GNU C++17, 58 of 60 programs compile and link. The 1
-comment-only fragment is preserved and checked as an object file (`-c`).
-The original and categorized versions have the same build results.
+With GNU C++17, all 55 retained programs compile and link. The comment-only F
+fragment is preserved and checked as an object file (`-c`).
 
-Existing build failures in this environment:
-
-- [graph_problems/euler_trails/variants/correct/MP_O.cpp](graph_problems/euler_trails/variants/correct/MP_O.cpp): takes the address of temporary objects.
-- [data_structures/heaps/MP_U.cpp](data_structures/heaps/MP_U.cpp): unfinished heap skeleton.
+O passes edge-coverage and minimum-trail-count checks on all 27,475 connected simple
+graphs with 2–6 vertices, 2,000 connected multigraphs (including loops), and the
+existing fixture. It stores edge indices without manual allocation.
+Known limitation: it can omit disconnected components whose vertices all have even
+degree; the unavailable problem statement may constrain inputs to connected graphs.
 
 These checks validate source preservation and compilation, not full algorithm correctness.
