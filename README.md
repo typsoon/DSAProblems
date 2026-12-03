@@ -11,7 +11,7 @@ since they are not my intellectual property.
 Solutions are grouped by their main algorithm or data structure. Categories are inferred
 from the implementations; problem statements are not included in the catalog.
 
-Cataloged courses: **PP**, **MP**, **ASD**.
+Cataloged courses: **PP**, **MP**.
 Each course is introduced in its own PR.
 
 Files follow `<course>_<problem-code>.cpp`, with course prefixes `PP`, `MP`, `ASD`,
@@ -24,7 +24,6 @@ arithmetic/
   number_representation/
 arrays/
   prefix_sums/
-  prefix_xor/
   sliding_window/
 backtracking/
   grid_paths/
@@ -37,45 +36,23 @@ data_structures/
   dynamic_arrays/
   hash_tables/
   linked_lists/
-  segment_trees/
   stacks_and_queues/
-  treaps/
-dynamic_programming/
-  counting_paths/
-  dag_paths/
-  games/
-  intervals/
-  knapsack/
-  longest_increasing_subsequence/
-  string_sequences/
-  subsets/
-  trees/
-  weighted_intervals/
 game_theory/
   minimax/
 geometry/
   manhattan_distance/
 graph_problems/
   bfs/
-  biconnectivity/
-  dijkstra/
   euler_trails/
   flood_fill/
-  floyd_warshall/
-  johnson/
-  mean_cycles/
-  minimum_spanning_trees/
   strongly_connected_components/
   topological_sort/
   tree_centroids/
   tree_greedy/
+  intervals/
   tree_traversals/
-  two_sat/
 greedy/
   adjacent_swaps/
-  cache_replacement/
-  intervals/
-  priority_queues/
   scheduling/
 linear_algebra/
   matrices/
@@ -276,71 +253,5 @@ degree; the unavailable problem statement may constrain inputs to connected grap
 U passes 10,226 exhaustive interval cases and 3,000 randomized rectangle-assignment
 cases against a bipartite-matching oracle, with AddressSanitizer and UndefinedBehaviorSanitizer
 enabled. These checks assume `n >= 1` and nonempty rectangle bounds within `1..n`.
-
-These checks validate source preservation and compilation, not full algorithm correctness.
-
-## ASD
-
-I took this course in my third semester.
-
-30 problems, with 39 implementations including alternatives and drafts.
-
-| Code | Solution | Main technique |
-| --- | --- | --- |
-| S01 | [data_structures/segment_trees/ASD_S01.cpp](data_structures/segment_trees/ASD_S01.cpp) | Permutation composition along tree paths using an Euler tour |
-| S02 | [data_structures/segment_trees/ASD_S02.cpp](data_structures/segment_trees/ASD_S02.cpp) | Lazy range additions and range maxima for railway capacity |
-| S03 | [data_structures/segment_trees/ASD_S03.cpp](data_structures/segment_trees/ASD_S03.cpp) | Generic lazy segment tree with its example driver |
-| S04 | [data_structures/segment_trees/ASD_S04.cpp](data_structures/segment_trees/ASD_S04.cpp) | Lazy activation toggles, increments and weighted range sums |
-| S05 | [data_structures/treaps/ASD_S05.cpp](data_structures/treaps/ASD_S05.cpp) | Implicit treap with split, join and lazy reversal |
-| D01 | [dynamic_programming/counting_paths/ASD_D01.cpp](dynamic_programming/counting_paths/ASD_D01.cpp) | Counting bounded jumps along allowed positions |
-| D02 | [dynamic_programming/weighted_intervals/ASD_D02.cpp](dynamic_programming/weighted_intervals/ASD_D02.cpp) | Maximum-value restaurant placement with spacing constraints |
-| D03 | [dynamic_programming/string_sequences/ASD_D03.cpp](dynamic_programming/string_sequences/ASD_D03.cpp) | Longest common subsequence; edit-distance variant |
-| D04 | [dynamic_programming/knapsack/ASD_D04.cpp](dynamic_programming/knapsack/ASD_D04.cpp) | One-dimensional 0/1 knapsack |
-| D05 | [dynamic_programming/intervals/ASD_D05.cpp](dynamic_programming/intervals/ASD_D05.cpp) | Optimal cutting order with interval DP |
-| D06 | [dynamic_programming/dag_paths/ASD_D06.cpp](dynamic_programming/dag_paths/ASD_D06.cpp) | Longest DAG paths through each vertex |
-| D07 | [dynamic_programming/knapsack/ASD_D07.cpp](dynamic_programming/knapsack/ASD_D07.cpp) | Knapsack reconstruction with Hirschberg divide and conquer |
-| D08 | [dynamic_programming/longest_increasing_subsequence/ASD_D08.cpp](dynamic_programming/longest_increasing_subsequence/ASD_D08.cpp) | LIS with predecessor reconstruction |
-| D09 | [dynamic_programming/trees/ASD_D09.cpp](dynamic_programming/trees/ASD_D09.cpp) | Minimum-weight vertex cover on a tree |
-| D10 | [dynamic_programming/subsets/ASD_D10.cpp](dynamic_programming/subsets/ASD_D10.cpp) | Subset DP for packing items into boxes |
-| D11 | [dynamic_programming/games/ASD_D11.cpp](dynamic_programming/games/ASD_D11.cpp) | Gold-taking game with prefix sums and a monotonic deque |
-| G01 | [graph_problems/two_sat/ASD_G01.cpp](graph_problems/two_sat/ASD_G01.cpp) | 2-SAT using strongly connected components |
-| G02 | [graph_problems/biconnectivity/ASD_G02.cpp](graph_problems/biconnectivity/ASD_G02.cpp) | Low-link articulation checks and graph colouring |
-| G03 | [graph_problems/floyd_warshall/ASD_G03.cpp](graph_problems/floyd_warshall/ASD_G03.cpp) | All-pairs shortest paths with Floyd-Warshall |
-| G04 | [graph_problems/mean_cycles/ASD_G04.cpp](graph_problems/mean_cycles/ASD_G04.cpp) | Binary search on cycle mean with Bellman-Ford checks |
-| G05 | [graph_problems/dijkstra/ASD_G05.cpp](graph_problems/dijkstra/ASD_G05.cpp) | Time-dependent shortest paths with periodic departure windows |
-| G06 | [graph_problems/johnson/ASD_G06.cpp](graph_problems/johnson/ASD_G06.cpp) | All-pairs shortest paths with Johnson reweighting |
-| G07 | [graph_problems/minimum_spanning_trees/ASD_G07.cpp](graph_problems/minimum_spanning_trees/ASD_G07.cpp) | Kruskal and DSU for membership in a minimum spanning tree |
-| Z01 | [greedy/intervals/ASD_Z01.cpp](greedy/intervals/ASD_Z01.cpp) | Sweep over interval endpoints to satisfy photo counts |
-| Z02 | [greedy/cache_replacement/ASD_Z02.cpp](greedy/cache_replacement/ASD_Z02.cpp) | Offline cache replacement using next occurrences |
-| Z03 | [greedy/scheduling/ASD_Z03.cpp](greedy/scheduling/ASD_Z03.cpp) | Weighted job selection with interval feasibility checks |
-| Z04 | [graph_problems/tree_greedy/ASD_Z04.cpp](graph_problems/tree_greedy/ASD_Z04.cpp) | Greedy pairing of marked endpoints on a tree |
-| Z05 | [greedy/priority_queues/ASD_Z05.cpp](greedy/priority_queues/ASD_Z05.cpp) | Repeated pairing of earliest finishing items |
-| Z06 | [greedy/priority_queues/ASD_Z06.cpp](greedy/priority_queues/ASD_Z06.cpp) | Rocket-module selection with a maximum-weight heap |
-| X01 | [arrays/prefix_xor/ASD_X01.cpp](arrays/prefix_xor/ASD_X01.cpp) | Randomized parity fingerprints and equal prefix XORs |
-
-### Alternative implementations
-
-| Code | Variant | Solution | Original filename |
-| --- | --- | --- | --- |
-| S01 | hh | [ASD_S01.cpp](data_structures/segment_trees/variants/hh/ASD_S01.cpp) | `S01hh.cpp` |
-| S01 | sd01 | [ASD_S01.cpp](data_structures/segment_trees/variants/sd01/ASD_S01.cpp) | `SD01.cpp` |
-| S01 | test | [ASD_S01.cpp](data_structures/segment_trees/variants/test/ASD_S01.cpp) | `S01test.cpp` |
-| S02 | sum_tree | [ASD_S02.cpp](data_structures/segment_trees/variants/sum_tree/ASD_S02.cpp) | `sum_tree.cpp` |
-| D03 | editodl | [ASD_D03.cpp](dynamic_programming/string_sequences/variants/editodl/ASD_D03.cpp) | `D03editodl.cpp` |
-| G02 | help | [ASD_G02.cpp](graph_problems/biconnectivity/variants/help/ASD_G02.cpp) | `G02help.cpp` |
-| G07 | help | [ASD_G07.cpp](graph_problems/minimum_spanning_trees/variants/help/ASD_G07.cpp) | `G07help.cpp` |
-| Z02 | pq | [ASD_Z02.cpp](greedy/cache_replacement/variants/pq/ASD_Z02.cpp) | `Z02pq.cpp` |
-| Z02 | set | [ASD_Z02.cpp](greedy/cache_replacement/variants/set/ASD_Z02.cpp) | `Z02set.cpp` |
-
-### Preservation and validation
-
-Source bodies are preserved, including unfinished drafts. Variant names reflect
-the original filenames and do not certify correctness. Auxiliary files remain local.
-Local implementation includes for S03 are inlined to keep each catalog entry
-in one file. Their original drivers and combined versions produce matching smoke-test output.
-
-With GNU C++17, all 39 programs compile and link. G06 includes the supplied
-explicit `<cassert>` include to make `assert` available with this compiler; its
-algorithm is unchanged. Other original and categorized builds have matching results.
 
 These checks validate source preservation and compilation, not full algorithm correctness.
