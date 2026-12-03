@@ -6,6 +6,18 @@ I solved for courses at JU.
 I used AI to categorize them. I am not planning on sharing the statements of the problems
 since they are not my intellectual property.
 
+## Courses
+
+I took these courses in the following semesters:
+
+| Course | Semester |
+| --- | --- |
+| PP — Podstawy Programowania | 1st |
+| MP — Metody programowania | 2nd |
+| ASD | 3rd |
+| ASD2 | 4th |
+| AN | 5th |
+
 ## Structure
 
 Solutions are grouped by their main algorithm or data structure. Categories are inferred
