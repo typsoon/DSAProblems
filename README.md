@@ -1,6 +1,6 @@
 # DSA Problems
 
-This is a collection of ***handwritten*** C++ solutions for some algorithmic problems
+This is a collection of ***handwritten*** C/C++ solutions for some algorithmic problems
 I solved for courses at JU.
 
 I used AI to categorize them. I am not planning on sharing the statements of the problems
@@ -14,7 +14,8 @@ from the implementations; problem statements are not included in the catalog.
 Cataloged courses: **PP**, **MP**, **ASD**, **ASD2**, **AN**.
 Each course is introduced in its own PR.
 
-Files follow `<course>_<problem-code>.cpp`, with course prefixes `PP`, `MP`, `ASD`,
+Files use `<course>_<problem-code>.c` or `<course>_<problem-code>.cpp`, preserving
+the original source language, with course prefixes `PP`, `MP`, `ASD`,
 `ASD2`, and `AN`. Codes retain their original spelling, including `0`, `1`, `B1`, `B2`,
 `zAlfa1`, `zAlfa2`, and `zBeta`.
 
@@ -37,7 +38,6 @@ data_structures/
   binary_search_trees/
   dynamic_arrays/
   hash_tables/
-  heaps/
   linked_lists/
   segment_trees/
   stacks_and_queues/
@@ -127,7 +127,7 @@ strings/
 
 Alternative implementations live in a category's `variants/<variant>/` subfolder,
 keeping the same filename, for example
-`linear_algebra/matrices/variants/short/PP_H.cpp`. No variant is discarded, and the
+`linear_algebra/matrices/variants/short/PP_H.c`. No variant is discarded, and the
 main path does not imply that an implementation was judged more correct.
 
 ## Podstawy Programowania
@@ -138,35 +138,34 @@ I took this course in my first semester.
 
 | Code | Solution | Main technique |
 | --- | --- | --- |
-| 0 | [number_theory/gcd/PP_0.cpp](number_theory/gcd/PP_0.cpp) | Euclidean algorithm |
-| 1 | [number_theory/primality/PP_1.cpp](number_theory/primality/PP_1.cpp) | Trial division |
-| B1 | [number_theory/sieves/PP_B1.cpp](number_theory/sieves/PP_B1.cpp) | Prime sieve, smallest prime factors and range counts |
-| B2 | [number_theory/divisors/PP_B2.cpp](number_theory/divisors/PP_B2.cpp) | Prime factorization and perfect numbers |
-| C | [searching/binary_search/PP_C.cpp](searching/binary_search/PP_C.cpp) | Binary search on point-to-line distances |
-| D | [searching/binary_search/PP_D.cpp](searching/binary_search/PP_D.cpp) | Bisection for a geometric equation |
-| E | [sorting/elementary/PP_E.cpp](sorting/elementary/PP_E.cpp) | Elementary sorting and triangle counting with two pointers |
-| F | [sorting/strings/PP_F.cpp](sorting/strings/PP_F.cpp) | Anagram grouping by sorted letters |
-| G | [arithmetic/number_representation/PP_G.cpp](arithmetic/number_representation/PP_G.cpp) | Base conversion and two’s complement |
-| H | [linear_algebra/matrices/PP_H.cpp](linear_algebra/matrices/PP_H.cpp) | Modular matrix multiplication and exponentiation |
-| J | [simulation/virtual_machine/PP_J.cpp](simulation/virtual_machine/PP_J.cpp) | Instruction decoding and virtual machine execution |
-| K | [arrays/sliding_window/PP_K.cpp](arrays/sliding_window/PP_K.cpp) | Distinct-element windows using last occurrences |
-| L | [arrays/prefix_sums/PP_L.cpp](arrays/prefix_sums/PP_L.cpp) | Two-dimensional prefix counts and rectangle queries |
-| M | [geometry/manhattan_distance/PP_M.cpp](geometry/manhattan_distance/PP_M.cpp) | Closest pair under a road-constrained Manhattan distance |
-| N | [searching/binary_search/PP_N.cpp](searching/binary_search/PP_N.cpp) | Generic lower bound with function-pointer comparators |
+| 0 | [number_theory/gcd/PP_0.c](number_theory/gcd/PP_0.c) | Euclidean algorithm |
+| 1 | [number_theory/primality/PP_1.c](number_theory/primality/PP_1.c) | Trial division |
+| B1 | [number_theory/sieves/PP_B1.c](number_theory/sieves/PP_B1.c) | Prime sieve, smallest prime factors and range counts |
+| B2 | [number_theory/divisors/PP_B2.c](number_theory/divisors/PP_B2.c) | Prime factorization and perfect numbers |
+| C | [searching/binary_search/PP_C.c](searching/binary_search/PP_C.c) | Binary search on point-to-line distances |
+| D | [searching/binary_search/PP_D.c](searching/binary_search/PP_D.c) | Bisection for a geometric equation |
+| E | [sorting/elementary/PP_E.c](sorting/elementary/PP_E.c) | Elementary sorting and triangle counting with two pointers |
+| F | [sorting/strings/PP_F.c](sorting/strings/PP_F.c) | Anagram grouping by sorted letters |
+| G | [arithmetic/number_representation/PP_G.c](arithmetic/number_representation/PP_G.c) | Base conversion and two’s complement |
+| H | [linear_algebra/matrices/PP_H.c](linear_algebra/matrices/PP_H.c) | Modular matrix multiplication and exponentiation |
+| J | [simulation/virtual_machine/PP_J.c](simulation/virtual_machine/PP_J.c) | Instruction decoding and virtual machine execution |
+| K | [arrays/sliding_window/PP_K.c](arrays/sliding_window/PP_K.c) | Distinct-element windows using last occurrences |
+| L | [arrays/prefix_sums/PP_L.c](arrays/prefix_sums/PP_L.c) | Two-dimensional prefix counts and rectangle queries |
+| M | [geometry/manhattan_distance/PP_M.c](geometry/manhattan_distance/PP_M.c) | Closest pair under a road-constrained Manhattan distance |
+| N | [searching/binary_search/PP_N.c](searching/binary_search/PP_N.c) | Generic lower bound with function-pointer comparators |
 | O | [number_theory/gcd/PP_O.cpp](number_theory/gcd/PP_O.cpp) | Iterative and recursive binary GCD |
 | P | [backtracking/grid_paths/PP_P.cpp](backtracking/grid_paths/PP_P.cpp) | Constrained simple-path enumeration on a grid |
 | Q | [game_theory/minimax/PP_Q.cpp](game_theory/minimax/PP_Q.cpp) | Tic-tac-toe minimax with memoized board states |
 | R | [strings/text_processing/PP_R.cpp](strings/text_processing/PP_R.cpp) | Tokenization, nested comments and approximate word matching |
 | S | [compression/prefix_codes/PP_S.cpp](compression/prefix_codes/PP_S.cpp) | Encoding and decoding with a fixed variable-length prefix code |
 | T | [data_structures/stacks_and_queues/PP_T.cpp](data_structures/stacks_and_queues/PP_T.cpp) | Array-backed stack and circular queue |
-| U | [strings/expression_parsing/PP_U.cpp](strings/expression_parsing/PP_U.cpp) | Infix-to-postfix conversion and stack evaluation |
 | V | [graph_problems/bfs/PP_V.cpp](graph_problems/bfs/PP_V.cpp) | Grid shortest paths with a secondary path cost |
 | W | [data_structures/linked_lists/PP_W.cpp](data_structures/linked_lists/PP_W.cpp) | Singly linked list operations |
 | X | [data_structures/linked_lists/PP_X.cpp](data_structures/linked_lists/PP_X.cpp) | Doubly linked lists with custom ordering for rankings |
 | Y | [arithmetic/big_integers/PP_Y.cpp](arithmetic/big_integers/PP_Y.cpp) | Signed arbitrary-precision arithmetic with digit lists |
-| Z1 | [searching/binary_search/PP_Z1.cpp](searching/binary_search/PP_Z1.cpp) | K-th value in two arithmetic progressions |
-| Z2 | [sorting/shell_sort/PP_Z2.cpp](sorting/shell_sort/PP_Z2.cpp) | Case-insensitive string grouping using Shell sort |
-| Z3 | [number_theory/sieves/PP_Z3.cpp](number_theory/sieves/PP_Z3.cpp) | Segmented sieve implementation |
+| Z1 | [searching/binary_search/PP_Z1.c](searching/binary_search/PP_Z1.c) | K-th value in two arithmetic progressions |
+| Z2 | [sorting/shell_sort/PP_Z2.c](sorting/shell_sort/PP_Z2.c) | Case-insensitive string grouping using Shell sort |
+| Z3 | [number_theory/sieves/PP_Z3.c](number_theory/sieves/PP_Z3.c) | Segmented sieve implementation |
 | Z4 | [arrays/prefix_sums/PP_Z4.cpp](arrays/prefix_sums/PP_Z4.cpp) | Longest balanced two-character substring using prefix differences |
 | Z5 | [bit_manipulation/bitsets/PP_Z5.cpp](bit_manipulation/bitsets/PP_Z5.cpp) | Bitset intersections and population counts |
 | Z6 | [greedy/adjacent_swaps/PP_Z6.cpp](greedy/adjacent_swaps/PP_Z6.cpp) | Pair elimination using adjacent swaps |
@@ -178,12 +177,12 @@ I took this course in my first semester.
 
 | Code | Variant | Solution | Original filename |
 | --- | --- | --- | --- |
-| H | short | [PP_H.cpp](linear_algebra/matrices/variants/short/PP_H.cpp) | `ZadHshort.c` |
-| L | realloc | [PP_L.cpp](arrays/prefix_sums/variants/realloc/PP_L.cpp) | `ZadLrealloc.c` |
-| R | stdio | [PP_R.cpp](strings/text_processing/variants/stdio/PP_R.cpp) | `ZadR1.c` |
+| H | short | [PP_H.c](linear_algebra/matrices/variants/short/PP_H.c) | `ZadHshort.c` |
+| L | realloc | [PP_L.c](arrays/prefix_sums/variants/realloc/PP_L.c) | `ZadLrealloc.c` |
+| R | stdio | [PP_R.c](strings/text_processing/variants/stdio/PP_R.c) | `ZadR1.c` |
 | X | version_1 | [PP_X.cpp](data_structures/linked_lists/variants/version_1/PP_X.cpp) | `ZadX1.cpp` |
 | X | alternative | [PP_X.cpp](data_structures/linked_lists/variants/alternative/PP_X.cpp) | `ZadX inna wersja.cpp` |
-| Z2 | static | [PP_Z2.cpp](sorting/shell_sort/variants/static/PP_Z2.cpp) | `ZadZ2static.c` |
+| Z2 | static | [PP_Z2.c](sorting/shell_sort/variants/static/PP_Z2.c) | `ZadZ2static.c` |
 | Z6 | linked_list | [PP_Z6.cpp](greedy/adjacent_swaps/variants/linked_list/PP_Z6.cpp) | `Z6lista.cpp` |
 | Z6 | simplified | [PP_Z6.cpp](greedy/adjacent_swaps/variants/simplified/PP_Z6.cpp) | `ZadZ6_prosciej.cpp` |
 | Z6 | szkopul | [PP_Z6.cpp](greedy/adjacent_swaps/variants/szkopul/PP_Z6.cpp) | `Z6naszkopul.cpp` |
@@ -191,26 +190,23 @@ I took this course in my first semester.
 
 ### Source preservation and compilation
 
-The original solution bodies are preserved, including C implementations renamed to
-`.cpp` as requested. For T, W, Y, and zAlfa1, the local implementation include is
-inlined into the driver so each catalog entry is a single file.
-
-Compile each solution separately; some original implementations use GNU extensions:
+Compile each solution separately with `gcc` for C or `g++` for C++. Some original
+implementations use GNU extensions:
 
 ```sh
-g++ -std=gnu++17 number_theory/gcd/PP_0.cpp -o /tmp/PP_0
+gcc -std=gnu17 number_theory/gcd/PP_0.c -o /tmp/PP_0
+g++ -std=gnu++17 number_theory/gcd/PP_O.cpp -o /tmp/PP_O
 ```
 
-The original `Podstawy Programowania/` directory retains local auxiliary material:
-input/output files, binaries, notes, uncoded exercises, scratch programs, the Z2
-comparison experiment, and the Z6 output checker. These are not catalog solutions.
+`PP_C.c` additionally needs `-fgnu89-inline` for its original inline semantics.
+
 Problem I has no C/C++ solution in the supplied files and is therefore not listed.
 
 ## Metody programowania (MP)
 
 I took this course in my second semester.
 
-23 problems, with 61 implementations including alternatives and drafts.
+23 problems, with 57 implementations including alternatives and drafts.
 
 | Code | Solution | Main technique |
 | --- | --- | --- |
@@ -234,7 +230,7 @@ I took this course in my second semester.
 | R | [greedy/scheduling/MP_R.cpp](greedy/scheduling/MP_R.cpp) | Deadline scheduling with custom quicksort |
 | S | [searching/selection/MP_S.cpp](searching/selection/MP_S.cpp) | Median-of-medians order statistics |
 | T | [sorting/radix_sort/MP_T.cpp](sorting/radix_sort/MP_T.cpp) | Radix sorting of tree distances and scheduling |
-| U | [data_structures/heaps/MP_U.cpp](data_structures/heaps/MP_U.cpp) | Unfinished heap implementation |
+| U | [greedy/intervals/MP_U.cpp](greedy/intervals/MP_U.cpp) | Independent interval assignments with earliest-deadline heaps |
 | Z1 | [searching/ternary_search/MP_Z1.cpp](searching/ternary_search/MP_Z1.cpp) | Minimum bounding square for moving points |
 | Z2 | [graph_problems/tree_greedy/MP_Z2.cpp](graph_problems/tree_greedy/MP_Z2.cpp) | Tree pruning and greedy placement of security vertices |
 
@@ -261,10 +257,6 @@ I took this course in my second semester.
 | N | version_1 | [MP_N.cpp](graph_problems/topological_sort/variants/version_1/MP_N.cpp) | `ZadN1.cpp` |
 | N | 2lessmem | [MP_N.cpp](graph_problems/topological_sort/variants/2lessmem/MP_N.cpp) | `ZadN2lessMem.cpp` |
 | N | 2stack | [MP_N.cpp](graph_problems/topological_sort/variants/2stack/MP_N.cpp) | `ZadN2stack.cpp` |
-| O | correct | [MP_O.cpp](graph_problems/euler_trails/variants/correct/MP_O.cpp) | `ZadOcorrect.cpp` |
-| O | edgevector | [MP_O.cpp](graph_problems/euler_trails/variants/edgevector/MP_O.cpp) | `ZadOedgeVector.cpp` |
-| O | good | [MP_O.cpp](graph_problems/euler_trails/variants/good/MP_O.cpp) | `ZadOgood.cpp` |
-| O | int | [MP_O.cpp](graph_problems/euler_trails/variants/int/MP_O.cpp) | `ZadOint.cpp` |
 | P | 2n | [MP_P.cpp](graph_problems/strongly_connected_components/variants/2n/MP_P.cpp) | `ZadP2n.cpp` |
 | P | refactor | [MP_P.cpp](graph_problems/strongly_connected_components/variants/refactor/MP_P.cpp) | `ZadPrefactor.cpp` |
 | Q | longlong | [MP_Q.cpp](sorting/merge_sort/variants/longlong/MP_Q.cpp) | `ZadQLongLong.cpp` |
@@ -283,21 +275,16 @@ I took this course in my second semester.
 
 ### Preservation and validation
 
-Source bodies are preserved, including unfinished drafts. Variant names reflect
-the original filenames and do not certify correctness. Auxiliary files remain local.
+Retained source bodies are preserved. O keeps the original `ZadOedgeVector.cpp`
+implementation; its other four versions were removed after review. U uses the complete
+`MP_U.cpp` supplied at the repository root, replacing the unfinished heap skeleton.
+Other variant names reflect original filenames and do not certify correctness.
+Auxiliary files remain local.
 Local implementation includes for C, I are inlined to keep each catalog entry
 in one file. Their original drivers and combined versions produce matching smoke-test output.
 
-With GNU C++17, 58 of 60 programs compile and link. The 1
-comment-only fragment is preserved and checked as an object file (`-c`).
-The original and categorized versions have the same build results.
-
-Existing build failures in this environment:
-
-- [graph_problems/euler_trails/variants/correct/MP_O.cpp](graph_problems/euler_trails/variants/correct/MP_O.cpp): takes the address of temporary objects.
-- [data_structures/heaps/MP_U.cpp](data_structures/heaps/MP_U.cpp): unfinished heap skeleton.
-
-These checks validate source preservation and compilation, not full algorithm correctness.
+With GNU C++17, all 56 retained programs compile and link. The comment-only F
+fragment is preserved and checked as an object file (`-c`).
 
 ## ASD
 
@@ -358,9 +345,6 @@ Source bodies are preserved, including unfinished drafts. Variant names reflect
 the original filenames and do not certify correctness. Auxiliary files remain local.
 Local implementation includes for S03 are inlined to keep each catalog entry
 in one file. Their original drivers and combined versions produce matching smoke-test output.
-
-With GNU C++17, all 39 programs compile and link. G06 already includes the explicit
-`<cassert>` header required by this compiler; its algorithm is unchanged.
 
 These checks validate source preservation and compilation, not full algorithm correctness.
 
@@ -445,12 +429,3 @@ Local implementation includes for F are inlined to keep each catalog entry
 in one file. Their original drivers and combined versions produce matching smoke-test output.
 The existing KACTL-derived multiplication helper used by F retains its source attribution
 in both implementations.
-
-With GNU C++17, 8 of 9 programs compile and link.
-The original and categorized versions have the same build results.
-
-Existing build failures in this environment:
-
-- [numerical_methods/linear_systems/AN_B.cpp](numerical_methods/linear_systems/AN_B.cpp): `assert` requires an explicit `<cassert>` include with this compiler.
-
-These checks validate source preservation and compilation, not full algorithm correctness.
