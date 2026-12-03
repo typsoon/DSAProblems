@@ -339,11 +339,8 @@ the original filenames and do not certify correctness. Auxiliary files remain lo
 Local implementation includes for S03 are inlined to keep each catalog entry
 in one file. Their original drivers and combined versions produce matching smoke-test output.
 
-With GNU C++17, 38 of 39 programs compile and link.
-The original and categorized versions have the same build results.
-
-Existing build failures in this environment:
-
-- [graph_problems/johnson/ASD_G06.cpp](graph_problems/johnson/ASD_G06.cpp): `assert` requires an explicit `<cassert>` include with this compiler.
+With GNU C++17, all 39 programs compile and link. G06 includes the supplied
+explicit `<cassert>` include to make `assert` available with this compiler; its
+algorithm is unchanged. Other original and categorized builds have matching results.
 
 These checks validate source preservation and compilation, not full algorithm correctness.
